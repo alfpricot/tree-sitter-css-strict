@@ -13,12 +13,12 @@ A tree-sitter grammar for strict CSS, with Rust and Node bindings.
 npm install --ignore-scripts
 ```
 
-You need Node 24 (`.nvmrc`), Rust 1.85 or later, and a C compiler. On Windows without MSVC, set `CC=gcc CXX=g++` to an installed GCC-compatible toolchain before running the tree-sitter CLI.
+You need Node 26 (`.nvmrc`), Rust 1.85 or later, and a C compiler. On Windows without MSVC, set `CC=gcc CXX=g++` to an installed GCC-compatible toolchain before running the tree-sitter CLI.
 
 ## Build
 
 ```sh
-npx --yes --package=tree-sitter-cli@0.27.1 -- tree-sitter generate
+npx --yes --package=tree-sitter-cli@0.27.2 -- tree-sitter generate
 cargo build
 ```
 
@@ -27,7 +27,7 @@ The generated parser (`src/parser.c`, `src/grammar.json`, and `src/node-types.js
 ## Validation before a pull request
 
 ```sh
-CC=gcc CXX=g++ npx --yes --package=tree-sitter-cli@0.27.1 -- tree-sitter test
+CC=gcc CXX=g++ npx --yes --package=tree-sitter-cli@0.27.2 -- tree-sitter test
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test

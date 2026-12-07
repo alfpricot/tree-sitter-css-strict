@@ -25,7 +25,7 @@ A GitHub Packages copy is also published as `@alfpricot/tree-sitter-css-strict`.
 
 - Rust 1.85 or later (`rust-version` in `Cargo.toml`) for the crate.
 - A C compiler, because both bindings compile the generated parser (`src/parser.c`) and `src/scanner.c`; the Node binding falls back to compiling when no prebuilt binary matches the platform.
-- Node 24 for development (`.nvmrc`); the `tree-sitter` peer dependency is `^0.25.0` and is optional.
+- Node 26 for development (`.nvmrc`); the `tree-sitter` peer dependency is `^0.25.0` and is optional.
 
 ## Usage
 
