@@ -2059,6 +2059,10 @@
           "named": true
         },
         {
+          "type": "postcss_statement",
+          "named": true
+        },
+        {
           "type": "rule_set",
           "named": true
         },

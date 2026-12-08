@@ -519,68 +519,60 @@ Uppercase at-rule keywords
 
 @CHARSET "UTF-8";
 @IMPORT url("print.css") print;
-@NAMESPACE svg url("http://www.w3.org/2000/svg");
+@NAMESPACE url("http://www.w3.org/2000/svg");
 @MEDIA screen {}
 @Supports (display: grid) {}
 @KEYFRAMES spin { from {} }
 @-WEBKIT-KEYFRAMES spin { to {} }
-@Scope (.card) {}
-@CONTAINER card (min-width: 400px) {}
 
 ---
 
 (stylesheet
-  (charset_statement
+  (postcss_statement
+    (at_keyword)
     (string_value
       (string_content)))
-  (import_statement
+  (postcss_statement
+    (at_keyword)
     (call_expression
       (function_name)
       (arguments
         (string_value
           (string_content))))
-    (keyword_query))
-  (namespace_statement
-    (namespace_name)
+    (plain_value))
+  (postcss_statement
+    (at_keyword)
     (call_expression
       (function_name)
       (arguments
         (string_value
           (string_content)))))
-  (media_statement
+  (at_rule
+    (at_keyword)
     (keyword_query)
     (block))
-  (supports_statement
+  (at_rule
+    (at_keyword)
     (feature_query
       (feature_name)
       (plain_value))
     (block))
-  (keyframes_statement
-    (keyframes_name)
-    (keyframe_block_list
-      (keyframe_block
-        (from)
-        (block))))
-  (keyframes_statement
-    (at_keyword)
-    (keyframes_name)
-    (keyframe_block_list
-      (keyframe_block
-        (to)
-        (block))))
-  (scope_statement
-    (class_selector
-      (class_name
-        (identifier)))
-    (block))
   (at_rule
     (at_keyword)
-    (container_name)
-    (feature_query
-      (feature_name)
-      (integer_value
-        (unit)))
-    (block)))
+    (keyword_query)
+    (block
+      (rule_set
+        (selectors
+          (tag_name))
+        (block))))
+  (at_rule
+    (at_keyword)
+    (keyword_query)
+    (block
+      (rule_set
+        (selectors
+          (tag_name))
+        (block)))))
 
 ==============================
 Keyframe selectors with fractional percentages

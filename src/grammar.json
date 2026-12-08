@@ -60,6 +60,15 @@
         {
           "type": "SYMBOL",
           "name": "at_rule"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_top_level_postcss_statement"
+          },
+          "named": true,
+          "value": "postcss_statement"
         }
       ]
     },
@@ -67,15 +76,7 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PATTERN",
-              "value": "@[iI][mM][pP][oO][rR][tT]"
-            }
-          },
-          "named": false,
+          "type": "STRING",
           "value": "@import"
         },
         {
@@ -132,15 +133,7 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PATTERN",
-              "value": "@[mM][eE][dD][iI][aA]"
-            }
-          },
-          "named": false,
+          "type": "STRING",
           "value": "@media"
         },
         {
@@ -180,15 +173,7 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "TOKEN",
-              "content": {
-                "type": "PATTERN",
-                "value": "@[cC][oO][nN][tT][aA][iI][nN][eE][rR]"
-              }
-            },
-            "named": false,
+            "type": "STRING",
             "value": "@container"
           },
           "named": true,
@@ -290,15 +275,7 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PATTERN",
-              "value": "@[cC][hH][aA][rR][sS][eE][tT]"
-            }
-          },
-          "named": false,
+          "type": "STRING",
           "value": "@charset"
         },
         {
@@ -315,15 +292,7 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PATTERN",
-              "value": "@[nN][aA][mM][eE][sS][pP][aA][cC][eE]"
-            }
-          },
-          "named": false,
+          "type": "STRING",
           "value": "@namespace"
         },
         {
@@ -369,22 +338,14 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "ALIAS",
-              "content": {
-                "type": "TOKEN",
-                "content": {
-                  "type": "PATTERN",
-                  "value": "@[kK][eE][yY][fF][rR][aA][mM][eE][sS]"
-                }
-              },
-              "named": false,
+              "type": "STRING",
               "value": "@keyframes"
             },
             {
               "type": "ALIAS",
               "content": {
                 "type": "PATTERN",
-                "value": "@[-a-zA-Z]+[kK][eE][yY][fF][rR][aA][mM][eE][sS]"
+                "value": "@[-a-z]+keyframes"
               },
               "named": true,
               "value": "at_keyword"
@@ -506,15 +467,7 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PATTERN",
-              "value": "@[sS][uU][pP][pP][oO][rR][tT][sS]"
-            }
-          },
-          "named": false,
+          "type": "STRING",
           "value": "@supports"
         },
         {
@@ -531,15 +484,7 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PATTERN",
-              "value": "@[sS][cC][oO][pP][eE]"
-            }
-          },
-          "named": false,
+          "type": "STRING",
           "value": "@scope"
         },
         {
@@ -634,6 +579,48 @@
           }
         ]
       }
+    },
+    "_top_level_postcss_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "at_keyword"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "string_value"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "call_expression"
+            }
+          ]
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_value"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "important_value"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ]
     },
     "at_rule": {
       "type": "SEQ",
