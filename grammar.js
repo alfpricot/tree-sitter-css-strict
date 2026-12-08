@@ -47,23 +47,23 @@ export default grammar({
 
     // `layer(name)` and `supports(...)` may follow the imported URL before the media queries.
     import_statement: ($) =>
-      seq('@import', $._value, repeat($.call_expression), sep(',', $._query), ';'),
+      seq(atKeyword('@import'), $._value, repeat($.call_expression), sep(',', $._query), ';'),
 
-    media_statement: ($) => seq('@media', sep1(',', $._query), $.block),
+    media_statement: ($) => seq(atKeyword('@media'), sep1(',', $._query), $.block),
 
     // `@container` shares the generic at-rule shape and adds an optional container name.
     _container_statement: ($) =>
       seq(
-        alias('@container', $.at_keyword),
+        alias(atKeyword('@container'), $.at_keyword),
         choice(seq(alias($.identifier, $.container_name), sep1(',', $._query)), sep(',', $._query)),
         choice(';', $.block),
       ),
 
-    charset_statement: ($) => seq('@charset', $._value, ';'),
+    charset_statement: ($) => seq(atKeyword('@charset'), $._value, ';'),
 
     namespace_statement: ($) =>
       seq(
-        '@namespace',
+        atKeyword('@namespace'),
         optional(alias($.identifier, $.namespace_name)),
         choice($.string_value, $.call_expression),
         ';',
@@ -71,23 +71,28 @@ export default grammar({
 
     keyframes_statement: ($) =>
       seq(
-        choice('@keyframes', alias(/@[-a-z]+keyframes/, $.at_keyword)),
+        choice(
+          atKeyword('@keyframes'),
+          alias(/@[-a-zA-Z]+[kK][eE][yY][fF][rR][aA][mM][eE][sS]/, $.at_keyword),
+        ),
         alias($.identifier, $.keyframes_name),
         $.keyframe_block_list,
       ),
 
     keyframe_block_list: ($) => seq('{', repeat($.keyframe_block), '}'),
 
-    keyframe_block: ($) => seq(sep1(',', choice($.from, $.to, $.integer_value)), $.block),
+    // A keyframe selector is any <percentage>, so a fractional one (`12.5%`) is a float.
+    keyframe_block: ($) =>
+      seq(sep1(',', choice($.from, $.to, $.integer_value, $.float_value)), $.block),
 
     from: (_) => 'from',
     to: (_) => 'to',
 
-    supports_statement: ($) => seq('@supports', $._query, $.block),
+    supports_statement: ($) => seq(atKeyword('@supports'), $._query, $.block),
 
     scope_statement: ($) =>
       seq(
-        '@scope',
+        atKeyword('@scope'),
         optional(seq('(', $._selector, ')', optional(seq('to', '(', $._selector, ')')))),
         $.block,
       ),
@@ -451,4 +456,17 @@ function sep(separator, rule) {
  */
 function sep1(separator, rule) {
   return seq(rule, repeat(seq(separator, rule)));
+}
+
+/**
+ * Creates an at-rule keyword token. At-rule names are ASCII case-insensitive (`@MEDIA` is
+ * `@media`), so the token matches any casing and keeps the lowercase name as its node type.
+ *
+ * @param {string} name the lowercase keyword, including its `@`
+ *
+ * @returns {AliasRule}
+ */
+function atKeyword(name) {
+  const pattern = [...name].map((c) => (/[a-z]/.test(c) ? `[${c}${c.toUpperCase()}]` : c)).join('');
+  return alias(token(new RegExp(pattern)), name);
 }

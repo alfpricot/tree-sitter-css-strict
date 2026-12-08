@@ -702,3 +702,71 @@ a[href$=".PDF" I] {}
           (string_content))
         (attribute_flag)))
     (block)))
+
+===========================
+Nesting selectors after another selector
+===========================
+
+.row {
+  [data-theme='dark'] &:hover {}
+  :host-context([data-theme='dark']) &.failed {}
+  .parent & {}
+  .a & .b {}
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name
+          (identifier))))
+    (block
+      (rule_set
+        (selectors
+          (pseudo_class_selector
+            (descendant_selector
+              (attribute_selector
+                (attribute_name)
+                (string_value
+                  (string_content)))
+              (nesting_selector))
+            (class_name
+              (identifier))))
+        (block))
+      (rule_set
+        (selectors
+          (descendant_selector
+            (pseudo_class_selector
+              (class_name)
+              (arguments
+                (attribute_selector
+                  (attribute_name)
+                  (string_value
+                    (string_content)))))
+            (class_selector
+              (nesting_selector)
+              (class_name
+                (identifier)))))
+        (block))
+      (rule_set
+        (selectors
+          (descendant_selector
+            (class_selector
+              (class_name
+                (identifier)))
+            (nesting_selector)))
+        (block))
+      (rule_set
+        (selectors
+          (descendant_selector
+            (descendant_selector
+              (class_selector
+                (class_name
+                  (identifier)))
+              (nesting_selector))
+            (class_selector
+              (class_name
+                (identifier)))))
+        (block)))))

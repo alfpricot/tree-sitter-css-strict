@@ -512,3 +512,120 @@ Imports with a layer and supports condition
         (feature_name)
         (integer_value
           (unit))))))
+
+==============================
+Uppercase at-rule keywords
+==============================
+
+@CHARSET "UTF-8";
+@IMPORT url("print.css") print;
+@NAMESPACE svg url("http://www.w3.org/2000/svg");
+@MEDIA screen {}
+@Supports (display: grid) {}
+@KEYFRAMES spin { from {} }
+@-WEBKIT-KEYFRAMES spin { to {} }
+@Scope (.card) {}
+@CONTAINER card (min-width: 400px) {}
+
+---
+
+(stylesheet
+  (charset_statement
+    (string_value
+      (string_content)))
+  (import_statement
+    (call_expression
+      (function_name)
+      (arguments
+        (string_value
+          (string_content))))
+    (keyword_query))
+  (namespace_statement
+    (namespace_name)
+    (call_expression
+      (function_name)
+      (arguments
+        (string_value
+          (string_content)))))
+  (media_statement
+    (keyword_query)
+    (block))
+  (supports_statement
+    (feature_query
+      (feature_name)
+      (plain_value))
+    (block))
+  (keyframes_statement
+    (keyframes_name)
+    (keyframe_block_list
+      (keyframe_block
+        (from)
+        (block))))
+  (keyframes_statement
+    (at_keyword)
+    (keyframes_name)
+    (keyframe_block_list
+      (keyframe_block
+        (to)
+        (block))))
+  (scope_statement
+    (class_selector
+      (class_name
+        (identifier)))
+    (block))
+  (at_rule
+    (at_keyword)
+    (container_name)
+    (feature_query
+      (feature_name)
+      (integer_value
+        (unit)))
+    (block)))
+
+==============================
+Keyframe selectors with fractional percentages
+==============================
+
+@keyframes pulse {
+  0% { opacity: 0; }
+  12.5% { opacity: 0.5; }
+  33.333%, 66.667% { opacity: 0.75; }
+  100% { opacity: 1; }
+}
+
+---
+
+(stylesheet
+  (keyframes_statement
+    (keyframes_name)
+    (keyframe_block_list
+      (keyframe_block
+        (integer_value
+          (unit))
+        (block
+          (declaration
+            (property_name)
+            (integer_value))))
+      (keyframe_block
+        (float_value
+          (unit))
+        (block
+          (declaration
+            (property_name)
+            (float_value))))
+      (keyframe_block
+        (float_value
+          (unit))
+        (float_value
+          (unit))
+        (block
+          (declaration
+            (property_name)
+            (float_value))))
+      (keyframe_block
+        (integer_value
+          (unit))
+        (block
+          (declaration
+            (property_name)
+            (integer_value)))))))

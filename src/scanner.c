@@ -56,8 +56,10 @@ bool tree_sitter_css_strict_external_scanner_scan(void *payload, TSLexer *lexer,
         }
         lexer->mark_end(lexer);
 
+        // A nested rule's selector may hold `&` anywhere, not only at its start
+        // (`.parent & {}`), so a nesting selector can follow the whitespace too.
         if (lexer->lookahead == '#' || lexer->lookahead == '.' || lexer->lookahead == '[' || lexer->lookahead == '-' ||
-            lexer->lookahead == '*' || iswalnum(lexer->lookahead)) {
+            lexer->lookahead == '*' || lexer->lookahead == '&' || iswalnum(lexer->lookahead)) {
             return true;
         }
 

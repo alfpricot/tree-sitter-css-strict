@@ -67,7 +67,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "@[iI][mM][pP][oO][rR][tT]"
+            }
+          },
+          "named": false,
           "value": "@import"
         },
         {
@@ -124,7 +132,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "@[mM][eE][dD][iI][aA]"
+            }
+          },
+          "named": false,
           "value": "@media"
         },
         {
@@ -164,7 +180,15 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "STRING",
+            "type": "ALIAS",
+            "content": {
+              "type": "TOKEN",
+              "content": {
+                "type": "PATTERN",
+                "value": "@[cC][oO][nN][tT][aA][iI][nN][eE][rR]"
+              }
+            },
+            "named": false,
             "value": "@container"
           },
           "named": true,
@@ -266,7 +290,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "@[cC][hH][aA][rR][sS][eE][tT]"
+            }
+          },
+          "named": false,
           "value": "@charset"
         },
         {
@@ -283,7 +315,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "@[nN][aA][mM][eE][sS][pP][aA][cC][eE]"
+            }
+          },
+          "named": false,
           "value": "@namespace"
         },
         {
@@ -329,14 +369,22 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
+              "type": "ALIAS",
+              "content": {
+                "type": "TOKEN",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "@[kK][eE][yY][fF][rR][aA][mM][eE][sS]"
+                }
+              },
+              "named": false,
               "value": "@keyframes"
             },
             {
               "type": "ALIAS",
               "content": {
                 "type": "PATTERN",
-                "value": "@[-a-z]+keyframes"
+                "value": "@[-a-zA-Z]+[kK][eE][yY][fF][rR][aA][mM][eE][sS]"
               },
               "named": true,
               "value": "at_keyword"
@@ -398,6 +446,10 @@
                 {
                   "type": "SYMBOL",
                   "name": "integer_value"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "float_value"
                 }
               ]
             },
@@ -424,6 +476,10 @@
                       {
                         "type": "SYMBOL",
                         "name": "integer_value"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "float_value"
                       }
                     ]
                   }
@@ -450,7 +506,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "@[sS][uU][pP][pP][oO][rR][tT][sS]"
+            }
+          },
+          "named": false,
           "value": "@supports"
         },
         {
@@ -467,7 +531,15 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "@[sS][cC][oO][pP][eE]"
+            }
+          },
+          "named": false,
           "value": "@scope"
         },
         {
