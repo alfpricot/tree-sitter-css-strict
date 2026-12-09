@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-css-strict",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Strict CSS grammar for tree-sitter",
   "main": "bindings/node",
   "types": "bindings/node",
