@@ -1200,6 +1200,10 @@
           "named": true
         },
         {
+          "type": "float_value",
+          "named": true
+        },
+        {
           "type": "from",
           "named": true
         },
@@ -2052,6 +2056,10 @@
         },
         {
           "type": "namespace_statement",
+          "named": true
+        },
+        {
+          "type": "postcss_statement",
           "named": true
         },
         {

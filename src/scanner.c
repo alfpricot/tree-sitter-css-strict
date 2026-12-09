@@ -56,8 +56,10 @@ bool tree_sitter_css_strict_external_scanner_scan(void *payload, TSLexer *lexer,
         }
         lexer->mark_end(lexer);
 
+        // A nesting selector can start a later compound selector in a nested rule
+        // (`.parent & {}`), so `&` after the whitespace is a descendant combinator too.
         if (lexer->lookahead == '#' || lexer->lookahead == '.' || lexer->lookahead == '[' || lexer->lookahead == '-' ||
-            lexer->lookahead == '*' || iswalnum(lexer->lookahead)) {
+            lexer->lookahead == '*' || lexer->lookahead == '&' || iswalnum(lexer->lookahead)) {
             return true;
         }
 

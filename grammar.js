@@ -41,6 +41,7 @@ export default grammar({
         $.scope_statement,
         alias($._container_statement, $.at_rule),
         $.at_rule,
+        alias($._top_level_postcss_statement, $.postcss_statement),
       ),
 
     // Statements
@@ -78,7 +79,10 @@ export default grammar({
 
     keyframe_block_list: ($) => seq('{', repeat($.keyframe_block), '}'),
 
-    keyframe_block: ($) => seq(sep1(',', choice($.from, $.to, $.integer_value)), $.block),
+    // A keyframe percentage may be fractional (`12.5%`), so it can be a float as well as an
+    // integer. As with integers, the unit is not checked.
+    keyframe_block: ($) =>
+      seq(sep1(',', choice($.from, $.to, $.integer_value, $.float_value)), $.block),
 
     from: (_) => 'from',
     to: (_) => 'to',
@@ -94,6 +98,19 @@ export default grammar({
 
     postcss_statement: ($) =>
       prec(-1, seq($.at_keyword, repeat(choice($._value, $.important_value)), ';')),
+
+    // An unknown at-rule whose first value is a string or a function call, such as a
+    // `@CHARSET "UTF-8";` that does not match the lowercase `@charset` keyword. Inside a block
+    // `postcss_statement` takes any values; here the first value must be one no query starts
+    // with, so an at-rule followed by a query, such as `@Supports (display: grid) {}`, keeps
+    // its `at_rule` tree.
+    _top_level_postcss_statement: ($) =>
+      seq(
+        $.at_keyword,
+        choice($.string_value, $.call_expression),
+        repeat(choice($._value, $.important_value)),
+        ';',
+      ),
 
     at_rule: ($) => seq($.at_keyword, sep(',', $._query), choice(';', $.block)),
 

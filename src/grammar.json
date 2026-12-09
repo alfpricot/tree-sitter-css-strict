@@ -60,6 +60,15 @@
         {
           "type": "SYMBOL",
           "name": "at_rule"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_top_level_postcss_statement"
+          },
+          "named": true,
+          "value": "postcss_statement"
         }
       ]
     },
@@ -398,6 +407,10 @@
                 {
                   "type": "SYMBOL",
                   "name": "integer_value"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "float_value"
                 }
               ]
             },
@@ -424,6 +437,10 @@
                       {
                         "type": "SYMBOL",
                         "name": "integer_value"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "float_value"
                       }
                     ]
                   }
@@ -562,6 +579,48 @@
           }
         ]
       }
+    },
+    "_top_level_postcss_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "at_keyword"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "string_value"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "call_expression"
+            }
+          ]
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_value"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "important_value"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ]
     },
     "at_rule": {
       "type": "SEQ",
