@@ -38,12 +38,12 @@ declare const binding: {
   language: unknown;
 
   /**
-   * The content of the `node-types.json` file for this grammar, read on first access. Unset when
-   * the file is missing from the package.
+   * The content of the `node-types.json` file for this grammar, read on first access. The
+   * published package always includes the file.
    *
    * @see {@linkplain https://tree-sitter.github.io/tree-sitter/using-parsers/6-static-node-types Static Node Types}
    */
-  nodeTypeInfo?: NodeInfo[];
+  nodeTypeInfo: NodeInfo[];
 
   /** The syntax highlighting query for this grammar. */
   HIGHLIGHTS_QUERY?: string;

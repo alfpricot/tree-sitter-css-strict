@@ -15,7 +15,7 @@ const binding =
 // JSON module costs ~0.9 ms of this module's ~7.5 ms import — a tenth of it for work that
 // parsing never needs. Reading and parsing it on first access instead, the way the query
 // getters below already do, exposes the same array while making the module ~8% cheaper to
-// load. The file is optional: nodeTypeInfo stays unset if it's missing.
+// load. The published package always ships it; a copy without it leaves nodeTypeInfo unset.
 const nodeTypesPath = `${root}/src/node-types.json`;
 
 if (existsSync(nodeTypesPath)) {
@@ -27,7 +27,7 @@ if (existsSync(nodeTypesPath)) {
       try {
         binding.nodeTypeInfo = JSON.parse(readFileSync(nodeTypesPath, 'utf8'));
       } catch {
-        // node-types.json is optional; the property stays unset if it's missing.
+        // A missing or unreadable node-types.json leaves the property unset.
       }
       return binding.nodeTypeInfo;
     },

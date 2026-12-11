@@ -17,7 +17,7 @@ test('every queries/*.scm file compiles against the grammar', async () => {
     assert.doesNotThrow(
       () => new Parser.Query(language, source),
       (error) => {
-        error.message = `${file}: ${error.message}`;
+        if (error instanceof Error) error.message = `${file}: ${error.message}`;
         return true;
       },
     );
