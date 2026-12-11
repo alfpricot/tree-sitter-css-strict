@@ -14,7 +14,7 @@ npm ci --ignore-scripts
 npm rebuild tree-sitter-cli
 ```
 
-You need Node 26 (`.nvmrc`; `package.json` requires 24 or later), Rust 1.85 or later, and a C compiler. The exact tree-sitter CLI version is declared in `package.json` and resolved by `package-lock.json`; CI uses the same lockfile. On Windows without MSVC, set `CC=gcc CXX=g++` to an installed GCC-compatible toolchain before running the tree-sitter CLI.
+You need Node 26 (`.nvmrc`; `package.json` requires 24 or later), Rust 1.90 or later (the crate builds with 1.85, its declared `rust-version`, but `cargo test` and `cargo clippy --all-targets` also build the `tree-sitter` dev-dependency, which needs 1.90), and a C compiler. The exact tree-sitter CLI version is declared in `package.json` and resolved by `package-lock.json`; CI uses the same lockfile. On Windows without MSVC, set `CC=gcc CXX=g++` to an installed GCC-compatible toolchain before running the tree-sitter CLI.
 
 ## Build
 
