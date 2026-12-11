@@ -4,7 +4,7 @@
 
 Do not open a public issue for a vulnerability. Contact the maintainer, [@alfpricot](https://github.com/alfpricot), directly through GitHub, and include what you found, how to reproduce it, and the impact you expect.
 
-A parser crash or hang on some input that cannot affect downstream consumers is an ordinary bug: open a normal [GitHub issue](https://github.com/alfpricot/tree-sitter-css-strict/issues) with the input, or a minimized version of it, and the binding you used (Rust or Node).
+A parser crash or hang on some input that cannot affect downstream consumers is an ordinary bug: open a normal [GitHub issue](https://github.com/alfpricot/tree-sitter-css-strict/issues) with the input, or a minimized version of it, and the binding you used (Rust, Node, Python, or Go).
 
 ## Scope
 
