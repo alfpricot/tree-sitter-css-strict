@@ -2,8 +2,9 @@
 
 [![Verify](https://github.com/alfpricot/tree-sitter-css-strict/actions/workflows/verify.yml/badge.svg?branch=dev)](https://github.com/alfpricot/tree-sitter-css-strict/actions/workflows/verify.yml)
 [![crates.io](https://img.shields.io/crates/v/tree-sitter-css-strict)](https://crates.io/crates/tree-sitter-css-strict)
+[![npm](https://img.shields.io/npm/v/tree-sitter-css-strict)](https://www.npmjs.com/package/tree-sitter-css-strict)
 
-A [tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for strict CSS, for standalone stylesheets. It is a maintained fork of [`tree-sitter/tree-sitter-css`](https://github.com/tree-sitter/tree-sitter-css) that tracks upstream CSS syntax but treats `//` as invalid outside strings and URLs, as browsers do. The upstream grammar accepts JavaScript-style line comments for injected CSS, which can hide broken stylesheets in a standalone file. This grammar also accepts valid unquoted relative URLs such as `url(../fonts/a.eot)`; protocol-relative URLs such as `url(//cdn.example.com/a.png)`, double slashes in strings, and `/* block comments */` remain valid.
+A [tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for strict CSS, for standalone stylesheets. It is a maintained fork of [`tree-sitter/tree-sitter-css`](https://github.com/tree-sitter/tree-sitter-css) that tracks upstream CSS syntax but treats `//` as invalid outside strings and URLs, as browsers do. The upstream grammar accepts JavaScript-style line comments for injected CSS, which can hide broken stylesheets in a standalone file. This grammar also accepts valid unquoted relative URLs such as `url(../fonts/a.eot)`. Protocol-relative URLs such as `url(//cdn.example.com/a.png)`, double slashes in strings, and `/* block comments */` remain valid.
 
 ## Installation
 
@@ -27,7 +28,7 @@ Python:
 pip install tree-sitter-css-strict
 ```
 
-The Python package is published to PyPI from the first release with PyPI publishing enabled; until then, install from a checkout with `pip install .`. The optional extra `core` (`pip install "tree-sitter-css-strict[core]"`) also installs `tree-sitter~=0.25`.
+The Python package reaches PyPI with the first release that includes it; until then, install from a checkout with `pip install .`. The optional extra `core` (`pip install "tree-sitter-css-strict[core]"`) also installs `tree-sitter~=0.25`.
 
 Go:
 
@@ -40,10 +41,10 @@ This works from the first release tag that contains `go.mod`, since Go reads mod
 ### Requirements
 
 - Rust 1.85 or later (`rust-version` in `Cargo.toml`) for the crate.
-- A C compiler, because every binding compiles the generated parser (`src/parser.c`) and `src/scanner.c`; the Node binding falls back to compiling when no prebuilt binary matches the platform, and the Go binding always needs cgo.
-- Python 3.11 or later for the Python package.
+- Node 24 or later for the npm package. It ships prebuilt addons for 64-bit Linux and Windows, and its `tree-sitter` peer dependency (`^0.25.0`) is optional.
+- Python 3.11 or later for the Python package, which has abi3 wheels for 64-bit Linux and Windows.
 - Go 1.26 or later, with cgo, for the Go module.
-- Node 26 for development (`.nvmrc`); the `tree-sitter` peer dependency is `^0.25.0` and is optional.
+- A C compiler for any build from source. The crate and the Go module always compile the generated parser (`src/parser.c`) and `src/scanner.c`; the npm and Python packages do only on a platform with no prebuilt addon or wheel.
 
 ## Usage
 
