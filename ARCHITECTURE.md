@@ -44,7 +44,7 @@ Real-world CSS files that Verify parses, failing on any `ERROR` or `MISSING` nod
 
 ### [tools/](tools)
 
-`package-check.mjs`, `prebuild-check.mjs`, and `release-policy.mjs`, with tests. CI no longer runs them: Verify and Release call the same checks through the shared composite actions in [alfpricot/tree-sitter-tools](https://github.com/alfpricot/tree-sitter-tools). They stay for two uses only: a release re-run of a tag cut before that move runs the tag's own `release.yml`, which reads them from `main`, and a maintainer can run them locally. Delete them once no such tag can need a re-run.
+`package-check.mjs` and `release-policy.mjs`, with the latter's tests. CI no longer calls the scripts, though Verify still runs `release-policy.test.mjs`: Verify and Release call the same checks through the shared composite actions in [alfpricot/tree-sitter-tools](https://github.com/alfpricot/tree-sitter-tools). They stay for two uses only: a release re-run of a tag cut before that move runs the tag's own `release.yml`, which reads them from `main`, and a maintainer can run them locally. Delete them once no such tag can need a re-run.
 
 ## External systems and data flow
 
@@ -74,5 +74,5 @@ There is no deployed service.
 | `bindings/rust/`, `bindings/node/` | The two language bindings |
 | `test/` | Corpus, highlight fixtures, and the node-kind snapshot |
 | `examples/` | CSS files Verify parses |
-| `tools/` | `package-check.mjs`, `prebuild-check.mjs`, and `release-policy.mjs`, kept only for release re-runs of tags cut before the move to the shared actions and for local checks |
+| `tools/` | `package-check.mjs` and `release-policy.mjs`, kept only for release re-runs of tags cut before the move to the shared actions and for local checks |
 | `.github/` | `Verify`, `Gala release`, `Release`, and cache cleanup workflows, Dependabot and code owners |
