@@ -21,10 +21,28 @@ npm install tree-sitter-css-strict
 
 A GitHub Packages copy is also published as `@alfpricot/tree-sitter-css-strict`.
 
+Python:
+
+```sh
+pip install tree-sitter-css-strict
+```
+
+The Python package is published to PyPI from the first release with PyPI publishing enabled; until then, install from a checkout with `pip install .`. The optional extra `core` (`pip install "tree-sitter-css-strict[core]"`) also installs `tree-sitter~=0.25`.
+
+Go:
+
+```sh
+go get github.com/alfpricot/tree-sitter-css-strict@latest
+```
+
+This works from the first release tag that contains `go.mod`, since Go reads modules straight from the repository tags.
+
 ### Requirements
 
 - Rust 1.85 or later (`rust-version` in `Cargo.toml`) for the crate.
-- A C compiler, because both bindings compile the generated parser (`src/parser.c`) and `src/scanner.c`; the Node binding falls back to compiling when no prebuilt binary matches the platform.
+- A C compiler, because every binding compiles the generated parser (`src/parser.c`) and `src/scanner.c`; the Node binding falls back to compiling when no prebuilt binary matches the platform, and the Go binding always needs cgo.
+- Python 3.11 or later for the Python package.
+- Go 1.26 or later, with cgo, for the Go module.
 - Node 26 for development (`.nvmrc`); the `tree-sitter` peer dependency is `^0.25.0` and is optional.
 
 ## Usage
@@ -51,7 +69,30 @@ const parser = new Parser();
 parser.setLanguage(CSS);
 ```
 
-The Rust crate exports `HIGHLIGHTS_QUERY`; the Node binding exposes it as `CSS.HIGHLIGHTS_QUERY`. See [ARCHITECTURE.md](ARCHITECTURE.md) for how the grammar, bindings, and queries fit together.
+Python:
+
+```python
+import tree_sitter_css_strict as grammar
+from tree_sitter import Language, Parser
+
+parser = Parser(Language(grammar.language()))
+tree = parser.parse(b"a { color: red; }")
+```
+
+Go:
+
+```go
+import (
+	tree_sitter "github.com/tree-sitter/go-tree-sitter"
+	tree_sitter_css_strict "github.com/alfpricot/tree-sitter-css-strict/bindings/go"
+)
+
+parser := tree_sitter.NewParser()
+defer parser.Close()
+parser.SetLanguage(tree_sitter.NewLanguage(tree_sitter_css_strict.Language()))
+```
+
+The Rust crate exports `HIGHLIGHTS_QUERY`; the Node binding exposes it as `CSS.HIGHLIGHTS_QUERY`, and the Python module has a `HIGHLIGHTS_QUERY` attribute. The Go package exposes only `Language()`. See [ARCHITECTURE.md](ARCHITECTURE.md) for how the grammar, bindings, and queries fit together.
 
 ## How to contribute
 
