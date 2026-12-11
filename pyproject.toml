@@ -4,7 +4,7 @@ requires = ["setuptools>=77"]
 
 [project]
 name = "tree-sitter-css-strict"
-version = "1.0.2"
+version = "1.1.0"
 description = "Strict CSS grammar for tree-sitter"
 readme = "README.md"
 license = "MIT"

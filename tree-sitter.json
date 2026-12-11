@@ -17,7 +17,7 @@
     }
   ],
   "metadata": {
-    "version": "1.0.2",
+    "version": "1.1.0",
     "license": "MIT",
     "description": "Strict CSS grammar for tree-sitter",
     "authors": [
