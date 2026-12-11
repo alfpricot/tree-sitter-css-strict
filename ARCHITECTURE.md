@@ -44,7 +44,7 @@ Real-world CSS files that Verify parses, failing on any `ERROR` or `MISSING` nod
 
 ### [tools/](tools)
 
-Release helpers: `package-check.mjs`, `release-policy.mjs`, and its tests, used by the release workflow to check the published packages and their versions.
+`package-check.mjs`, `prebuild-check.mjs`, and `release-policy.mjs`, with tests. CI no longer runs them: Verify and Release call the same checks through the shared composite actions in [alfpricot/tree-sitter-tools](https://github.com/alfpricot/tree-sitter-tools). They stay for two uses only: a release re-run of a tag cut before that move runs the tag's own `release.yml`, which reads them from `main`, and a maintainer can run them locally. Delete them once no such tag can need a re-run.
 
 ## External systems and data flow
 
@@ -52,9 +52,15 @@ There are no runtime services. Consumers load the language object into the `tree
 
 ## Build, test, release, and deploy
 
-- **Pull requests and pushes to `dev` and `main`:** `.github/workflows/verify.yml` checks the pull request title, scans for secrets, confirms the committed parser matches `tree-sitter generate`, lints and format-checks the JavaScript, runs the corpus and the `examples/` parse check, runs `cargo fmt`, `cargo clippy`, and `cargo test`, runs the Node binding tests, and lints the workflow files.
-- **Releases:** `dev` is the default branch and `main` is release-only. A push to `main` runs `gala-release.yml`, which uses gala (configured in `.gala.toml`) to compute the next version from Conventional Commits, write `CHANGELOG.md`, bump the version in `Cargo.toml`, `package.json`, and `tree-sitter.json`, refresh `package-lock.json`, regenerate the parser (whose metadata embeds the `tree-sitter.json` version), commit, tag, push `main` and the tag with a deploy key, and fast-forward `dev`. The workflow then dispatches `release.yml`, which re-verifies, builds prebuilt Node binaries and the WASM file, and publishes to crates.io, npm, and GitHub Packages before creating the GitHub Release.
-- **Maintenance:** `cache-cleanup.yml` deletes stale Actions caches daily.
+The `Verify` workflow ([.github/workflows/verify.yml](.github/workflows/verify.yml)) runs on pull requests, pushes to `dev` and `main`, and manual dispatch. Its first job, `changes`, runs on every pull request: it scans the working tree and Git history for secrets with Gitleaks (with `--redact`, so a finding never prints the secret into the log), lints the workflow files with actionlint, checks every YAML file parses, runs the `tools/` script tests, checks that `Cargo.toml`, `package.json`, and `tree-sitter.json` carry one version, and decides which build jobs the change needs. The version check, the job plan, the package-contents check, and the final roll-up come from the shared composite actions in [alfpricot/tree-sitter-tools](https://github.com/alfpricot/tree-sitter-tools), called at its moving `v1` tag. The build jobs regenerate the parser and fail on drift in the generated files or the node-kind snapshot, compile the scanner with warnings as errors, lint, type-check, and format-check the JavaScript, run the corpus and highlight tests, parse every file in `examples/` and fail on any `ERROR`, `MISSING`, or zero-width node, report the example parse time in the job summary, fuzz the parser when the scanner or `verify.yml` changes, run `cargo fmt`, `clippy` and `cargo test`, check the crate and npm package contents, build the crate at its declared `rust-version` (1.85) when a path it builds from changes, and build and test the Node binding on Linux, and on Windows too when the addon build or the C sources it compiles (including the regenerated `src/parser.c`) change, and on every push to `main` and every manual run. A pull request that changes only docs, `NOTICE`, `CODEOWNERS`, or the Dependabot config skips the build jobs, as does a title or body edit when the last completed run for the same head passed. A draft pull request skips them too, and the final check fails until it is marked ready. That final job rolls everything up into one `Verify` status, which accepts only the skips the `changes` job planned.
+
+Dependabot proposes npm, Cargo and GitHub Actions updates weekly against `dev`.
+
+`dev` is the default branch and `main` is release-only. The `Gala release` workflow ([.github/workflows/gala-release.yml](.github/workflows/gala-release.yml)) runs [gala](https://github.com/alfpricot/gala) on pushes to `main`: from the Conventional Commits since the last `v*` tag it bumps the version in `Cargo.toml`, `package.json`, and `tree-sitter.json`, refreshes `package-lock.json`, regenerates the parser (whose metadata embeds the `tree-sitter.json` version), writes `CHANGELOG.md`, commits, tags, pushes, and fast-forwards `dev` to the release commit (see [.gala.toml](.gala.toml)). It runs in the `release` environment; checkout keeps no credential, and only the step that runs gala receives the `RELEASE_DEPLOY_KEY` deploy key, which it uses for the pushes. It then dispatches the `Release` workflow ([.github/workflows/release.yml](.github/workflows/release.yml)) for the new tag, which re-verifies the tagged commit, builds Node prebuilds for Linux and Windows with the locked `prebuildify` and the WASM grammar, publishes the crate to crates.io and the npm package to npm and GitHub Packages, and creates the GitHub Release with the WASM build and the node-kind snapshot attached. No registry publish runs unless both prebuilds succeeded, so a version never reaches crates.io alone, and the shared `prebuild-check` action fails the job if the tarball lacks either one, because a published version cannot be replaced. The release checks (tag resolution, package contents, npm versions, prebuilds) also come from tree-sitter-tools.
+
+crates.io and npm are published through trusted publishing (OIDC) from jobs in the `publish` environment, so the repository stores no registry token; each registry names `release.yml` and the `publish` environment as the package's trusted publisher, so renaming either means updating both registries. GitHub Packages uses the job's `GITHUB_TOKEN`.
+
+The `Cleanup stale caches` workflow ([.github/workflows/cache-cleanup.yml](.github/workflows/cache-cleanup.yml)) runs daily and deletes Actions caches belonging to closed pull requests and deleted branches.
 
 There is no deployed service.
 
@@ -68,5 +74,5 @@ There is no deployed service.
 | `bindings/rust/`, `bindings/node/` | The two language bindings |
 | `test/` | Corpus, highlight fixtures, and the node-kind snapshot |
 | `examples/` | CSS files Verify parses |
-| `tools/` | Release helper scripts |
-| `.github/workflows/` | Verify, release, and maintenance workflows |
+| `tools/` | `package-check.mjs`, `prebuild-check.mjs`, and `release-policy.mjs`, kept only for release re-runs of tags cut before the move to the shared actions and for local checks |
+| `.github/` | `Verify`, `Gala release`, `Release`, and cache cleanup workflows, Dependabot and code owners |
