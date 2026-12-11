@@ -2,7 +2,7 @@
 
 tree-sitter-css-strict is a [tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for CSS that is strict about what counts as a comment. It is a fork of `tree-sitter/tree-sitter-css`. Upstream accepts JavaScript-style `//` line comments so injected CSS parses; this grammar rejects `//` outside strings and URLs, as browsers do, and accepts valid unquoted relative URLs.
 
-The grammar is written once in `grammar.js`. The tree-sitter CLI generates a C parser from it, the generated files are committed, and four thin bindings (Rust, Node, Python, and Go) compile that parser for consumers. Everything else in the repository exists to test the grammar or to build and publish those packages.
+The grammar is written once in `grammar.js`. The tree-sitter CLI generates a C parser from it, the generated files are committed, and thin bindings for Rust, Node, Python, and Go compile that parser for consumers. Everything else in the repository exists to test the grammar or to build and publish those packages.
 
 The grammar's `name` is `css_strict`, so the C symbol is `tree_sitter_css_strict` and the WASM build is `tree-sitter-css_strict.wasm`, while the crate and npm package are `tree-sitter-css-strict`.
 
@@ -79,7 +79,7 @@ There is no deployed service.
 | `grammar.js` | The grammar definition |
 | `src/` | Generated parser files and the external scanner |
 | `queries/` | Highlight queries |
-| `bindings/rust/`, `bindings/node/`, `bindings/python/`, `bindings/go/` | The four language bindings |
+| `bindings/rust/`, `bindings/node/`, `bindings/python/`, `bindings/go/` | The language bindings |
 | `pyproject.toml`, `setup.py` | Python package metadata and build |
 | `go.mod`, `go.sum` | The Go module |
 | `tree-sitter-tools.json` | `pythonPaths`: the fixture file the Python job also watches |
