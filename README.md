@@ -29,15 +29,13 @@ Python:
 pip install tree-sitter-css-strict
 ```
 
-The Python package reaches PyPI with the first release that includes it; until then, install from a checkout with `pip install .`. The optional extra `core` (`pip install "tree-sitter-css-strict[core]"`) also installs `tree-sitter~=0.25`.
+The optional extra `core` (`pip install "tree-sitter-css-strict[core]"`) also installs `tree-sitter~=0.25`.
 
 Go:
 
 ```sh
 go get github.com/alfpricot/tree-sitter-css-strict@latest
 ```
-
-This works from the first release tag that contains `go.mod`, since Go reads modules straight from the repository tags.
 
 ### Requirements
 
