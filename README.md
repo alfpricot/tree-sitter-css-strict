@@ -3,6 +3,7 @@
 [![Verify](https://github.com/alfpricot/tree-sitter-css-strict/actions/workflows/verify.yml/badge.svg?branch=dev)](https://github.com/alfpricot/tree-sitter-css-strict/actions/workflows/verify.yml)
 [![crates.io](https://img.shields.io/crates/v/tree-sitter-css-strict)](https://crates.io/crates/tree-sitter-css-strict)
 [![npm](https://img.shields.io/npm/v/tree-sitter-css-strict)](https://www.npmjs.com/package/tree-sitter-css-strict)
+[![PyPI](https://img.shields.io/pypi/v/tree-sitter-css-strict)](https://pypi.org/project/tree-sitter-css-strict/)
 
 A [tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for strict CSS, for standalone stylesheets. It is a maintained fork of [`tree-sitter/tree-sitter-css`](https://github.com/tree-sitter/tree-sitter-css) that tracks upstream CSS syntax but treats `//` as invalid outside strings and URLs, as browsers do. The upstream grammar accepts JavaScript-style line comments for injected CSS, which can hide broken stylesheets in a standalone file. This grammar also accepts valid unquoted relative URLs such as `url(../fonts/a.eot)`. Protocol-relative URLs such as `url(//cdn.example.com/a.png)`, double slashes in strings, and `/* block comments */` remain valid.
 
@@ -28,15 +29,13 @@ Python:
 pip install tree-sitter-css-strict
 ```
 
-The Python package reaches PyPI with the first release that includes it; until then, install from a checkout with `pip install .`. The optional extra `core` (`pip install "tree-sitter-css-strict[core]"`) also installs `tree-sitter~=0.25`.
+The optional extra `core` (`pip install "tree-sitter-css-strict[core]"`) also installs `tree-sitter~=0.25`.
 
 Go:
 
 ```sh
 go get github.com/alfpricot/tree-sitter-css-strict@latest
 ```
-
-This works from the first release tag that contains `go.mod`, since Go reads modules straight from the repository tags.
 
 ### Requirements
 
